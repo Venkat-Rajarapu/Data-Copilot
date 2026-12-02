@@ -24,8 +24,8 @@ class Settings(BaseSettings):
 
     # Database
     DATABASE_URL: str = (
-    "postgresql+psycopg://postgres:lemon11@localhost:5432/data_copilot"
-)
+        "postgresql+psycopg://username:password@localhost:5432/data_copilot"
+    )
 
     # Frontend
     FRONTEND_ORIGIN: str = "http://localhost:5173"
@@ -33,6 +33,10 @@ class Settings(BaseSettings):
     # File Storage
     UPLOAD_DIR: str = "storage/uploads"
     MAX_UPLOAD_SIZE_MB: int = 50
+
+    # Google Gemini
+    GEMINI_API_KEY: str | None = None
+    GEMINI_MODEL: str = "gemini-3.8-flash"
 
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",

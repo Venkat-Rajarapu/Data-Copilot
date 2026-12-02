@@ -23,6 +23,9 @@ import DataProcessingPage from "../features/data-quality/pages/DataProcessingPag
 // Dataset Version History
 import DatasetVersionsPage from "../features/data-quality/pages/DatasetVersionsPage";
 
+// AI Business Analyst
+import AiAnalystPage from "../features/ai-business-analyst/pages/AiAnalystPage";
+
 // Authentication
 import LoginPage from "../features/auth/pages/LoginPage";
 import { useAuth } from "../context/AuthContext";
@@ -102,6 +105,8 @@ function AppLayout() {
 
     if (path === "/data-processing") return "Data Processing";
 
+    if (path === "/ai-analyst") return "AI Business Analyst";
+
     return "Dashboard";
   };
 
@@ -167,6 +172,10 @@ function AppLayout() {
         navigate("/data-processing");
         break;
 
+      case "AI Business Analyst":
+        navigate("/ai-analyst");
+        break;
+
       default:
         console.log(`${page} module is not available yet.`);
         break;
@@ -198,6 +207,9 @@ function AppLayout() {
 
       case "Data Processing":
         return <DataProcessingPage isDarkMode={isDarkMode} />;
+
+      case "AI Business Analyst":
+        return <AiAnalystPage />;
 
       default:
         return (
@@ -388,9 +400,7 @@ function AppRoutes() {
         <Route
           path="/datasets"
           element={
-            <RoleBasedRoute
-              allowedRoles={["admin", "analyst", "viewer"]}
-            >
+            <RoleBasedRoute allowedRoles={["admin", "analyst", "viewer"]}>
               <AppLayout />
             </RoleBasedRoute>
           }
@@ -401,9 +411,7 @@ function AppRoutes() {
         <Route
           path="/datasets/:datasetId/versions"
           element={
-            <RoleBasedRoute
-              allowedRoles={["admin", "analyst", "viewer"]}
-            >
+            <RoleBasedRoute allowedRoles={["admin", "analyst", "viewer"]}>
               <AppLayout />
             </RoleBasedRoute>
           }
@@ -414,9 +422,7 @@ function AppRoutes() {
         <Route
           path="/data-quality"
           element={
-            <RoleBasedRoute
-              allowedRoles={["admin", "analyst", "viewer"]}
-            >
+            <RoleBasedRoute allowedRoles={["admin", "analyst", "viewer"]}>
               <AppLayout />
             </RoleBasedRoute>
           }
@@ -427,9 +433,7 @@ function AppRoutes() {
         <Route
           path="/data-cleaning"
           element={
-            <RoleBasedRoute
-              allowedRoles={["admin", "analyst"]}
-            >
+            <RoleBasedRoute allowedRoles={["admin", "analyst"]}>
               <AppLayout />
             </RoleBasedRoute>
           }
@@ -440,9 +444,18 @@ function AppRoutes() {
         <Route
           path="/data-processing"
           element={
-            <RoleBasedRoute
-              allowedRoles={["admin", "analyst"]}
-            >
+            <RoleBasedRoute allowedRoles={["admin", "analyst"]}>
+              <AppLayout />
+            </RoleBasedRoute>
+          }
+        />
+
+        {/* AI BUSINESS ANALYST */}
+
+        <Route
+          path="/ai-analyst"
+          element={
+            <RoleBasedRoute allowedRoles={["admin", "analyst", "viewer"]}>
               <AppLayout />
             </RoleBasedRoute>
           }
@@ -455,20 +468,14 @@ function AppRoutes() {
       <Route
         path="/"
         element={
-          <Navigate
-            to="/login"
-            replace
-          />
+          <Navigate to="/login" replace />
         }
       />
 
       <Route
         path="*"
         element={
-          <Navigate
-            to="/"
-            replace
-          />
+          <Navigate to="/" replace />
         }
       />
 

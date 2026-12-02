@@ -11,6 +11,7 @@ from app.api.v1.endpoints import (
     data_cleaning,
     data_processing,
     dataset_history,
+    analytics,
 )
 
 
@@ -36,3 +37,5 @@ api_router.include_router(data_cleaning.router)
 api_router.include_router(data_processing.router)
 
 api_router.include_router(dataset_history.router)
+
+api_router.include_router(analytics.router)
